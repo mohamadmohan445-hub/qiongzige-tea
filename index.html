@@ -7,7 +7,7 @@
 <script>
 const msgs=document.getElementById('msgs'),inp=document.getElementById('inp');
 function add(t,me){const d=document.createElement('div');d.className='m'+(me?' me':'');d.textContent=t;msgs.append(d);msgs.scrollTop=msgs.scrollHeight;return d}
-async function send(){const t=inp.value.trim();if(!t)return;inp.value='';add(t,1);const wait=add('阁主正在斟茶……');try{const r=await fetch('https://wechat-assistant.mohamadmohan445.workers.dev/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:t})});const d=await r.json();wait.textContent=d.reply||d.error||'阁主一时无言，再说一次？'}catch(e){wait.textContent='茶席信号断了，检查网络再试。'}}
+async function send(){const t=inp.value.trim();if(!t)return;inp.value='';add(t,1);const wait=add('阁主正在斟茶……');try{const r=await fetch('https://qiongzige-chat.pages.dev/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:t})});const d=await r.json();wait.textContent=d.reply||d.error||'阁主一时无言，再说一次？'}catch(e){wait.textContent='茶席信号断了，检查网络再试。'}}
 document.getElementById('send').onclick=send;inp.onkeydown=e=>{if(e.key==='Enter')send()};
 document.getElementById('talk').onclick=()=>inp.focus();
 const cards=['你最近求而不得的，是什么？','如果不怕被拒绝，你最想说哪句话？','你等的那个人，真的会回头吗？','放不下的，是人还是不甘心？','今天的累，来自事情还是人心？','你上次被真正听见，是什么时候？'];
