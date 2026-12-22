@@ -8,7 +8,7 @@
 <script>
 const msgs=document.getElementById('msgs');
 function add(t){const d=document.createElement('div');d.textContent=t;msgs.append(d)}
-async function send(){const t=document.getElementById('inp').value.trim();if(!t)return;document.getElementById('inp').value='';add('你：'+t);const w=document.createElement('div');w.textContent='阁主正在斟茶……';msgs.append(w);try{const r=await fetch('https://wechat-assistant.mohamadmohan445.workers.dev/chat?message='+encodeURIComponent(t),{cache:'no-store',signal:AbortSignal.timeout(20000)});const d=await r.json();w.textContent='阁主：'+d.reply}catch(e){w.textContent='茶席信号断了，稍后再试'}}
+async function send(){const t=document.getElementById('inp').value.trim();if(!t)return;document.getElementById('inp').value='';add('你：'+t);const w=document.createElement('div');w.textContent='阁主正在斟茶……';msgs.append(w);try{const r=await fetch('https://qiongzige-chat.pages.dev/chat?message='+encodeURIComponent(t),{cache:'no-store',signal:AbortSignal.timeout(20000)});const d=await r.json();w.textContent='阁主：'+d.reply}catch(e){w.textContent='茶席信号断了，稍后再试'}}
 const cards=['你求而不得的是什么？','放不下的是人还是不甘心？','今天的累来自哪里？'];
 function draw(){const c=document.getElementById('card');c.style.display='block';c.textContent='问心卡：'+cards[Math.floor(Math.random()*cards.length)]}
 add('阁主：你来了啊，坐会儿。');
