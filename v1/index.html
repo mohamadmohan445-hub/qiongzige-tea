@@ -30,11 +30,11 @@ html,body{height:100%}body{margin:0;height:100vh;height:100dvh;background:#10161
 .txtbtn{background:none;border:none;color:#e6dcc2;font-family:inherit;font-size:14px;letter-spacing:.25em;cursor:pointer;padding:4px 0}
 </style></head><body>
 <div id=wrap>
-<img class="scene st" id="st-base" src="assets/base.webp?v=15" alt="">
-<img class="scene st" id="st-window" src="assets/window.webp?v=15" alt="">
-<img class="scene st" id="st-pour" src="assets/pour.webp?v=15" alt="">
-<img class="scene st" id="st-roll" src="assets/roll.webp?v=15" alt="">
-<img class="scene st" id="st-window-roll" src="assets/window-roll.webp?v=15" alt="">
+<img class="scene st" id="st-base" src="assets/base.webp?v=16" alt="">
+<img class="scene st" id="st-window" src="assets/window.webp?v=16" alt="">
+<img class="scene st" id="st-pour" src="assets/pour.webp?v=16" alt="">
+<img class="scene st" id="st-roll" src="assets/roll.webp?v=16" alt="">
+<img class="scene st" id="st-window-roll" src="assets/window-roll.webp?v=16" alt="">
 <div class=veil></div>
 <div id=title>听风茶席<small>琼 子 阁</small></div>
 <div id=stage><span class=bubble id=bubble></span></div>
@@ -69,8 +69,9 @@ setTimeout(playScene,1600);
 const stateIds=['base','window','pour','roll','window-roll'];let xjPos='base';
 let curState='base',autoTimer=null,rollTimer=null;
 function setState(name){curState=name;if(name==='base'||name==='roll')xjPos='base';if(name==='window'||name==='window-roll')xjPos='window';stateIds.forEach(id=>document.getElementById('st-'+id).classList.toggle('on',id===name));
- const xj=document.getElementById('hotXj');
- if(xjPos==='window'){xj.style.left='78%';xj.style.top='46%'}else{xj.style.left='74%';xj.style.top='75%'}}
+ const xj=document.getElementById('hotXj'),host=document.getElementById('hotHost'),win=document.getElementById('hotWin'),tea=document.getElementById('hotTea');
+ if(xjPos==='window'){xj.style.left='70%';xj.style.top='40%';host.style.left='32%';host.style.top='42%';win.style.left='88%';win.style.top='16%';tea.style.left='24%';tea.style.top='87%'}
+ else{xj.style.left='74%';xj.style.top='75%';host.style.left='34%';host.style.top='44%';win.style.left='80%';win.style.top='26%';tea.style.left='14%';tea.style.top='84%'}}
 setState('base');
 const autoStates=['base','window'];let autoIdx=0;
 function autoRotate(){if(paused||document.getElementById('chat').style.display==='block')return;
