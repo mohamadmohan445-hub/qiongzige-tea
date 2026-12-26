@@ -12,9 +12,10 @@ html,body{height:100%}body{margin:0;height:100vh;height:100dvh;background:#10161
 #stage{position:absolute;top:15%;left:7%;right:22%;pointer-events:none}
 .bubble{display:inline-block;padding:11px 15px;font-size:14.5px;line-height:1.75;letter-spacing:.04em;color:#f0ead9;background:rgba(16,24,28,.42);border:1px solid rgba(216,204,172,.28);border-radius:2px 14px 14px 14px;backdrop-filter:blur(10px);opacity:0;transform:translateY(4px);transition:all .8s ease}
 .bubble.on{opacity:1;transform:none}
-.hot{position:absolute;z-index:7;width:44px;height:44px;margin:-22px 0 0 -22px;border:none;background:none;cursor:pointer}
+.hot{position:absolute;z-index:9;width:72px;height:72px;margin:-36px 0 0 -36px;border:none;background:none;cursor:pointer;touch-action:manipulation}
+.hot:active i{transform:scale(1.8)}
 .hot i{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:rgba(240,220,170,.95);box-shadow:0 0 0 0 rgba(240,220,170,.55);animation:pulse 2.6s ease-out infinite}
-.hot span{position:absolute;left:50%;top:30px;transform:translateX(-50%);white-space:nowrap;font-size:10.5px;letter-spacing:.28em;text-indent:.28em;color:rgba(240,234,217,.85);text-shadow:0 1px 8px rgba(0,0,0,.8);font-family:inherit}
+.hot span{position:absolute;left:50%;top:44px;pointer-events:none;transform:translateX(-50%);white-space:nowrap;font-size:10.5px;letter-spacing:.28em;text-indent:.28em;color:rgba(240,234,217,.85);text-shadow:0 1px 8px rgba(0,0,0,.8);font-family:inherit}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(240,220,170,.5)}70%{box-shadow:0 0 0 16px rgba(240,220,170,0)}100%{box-shadow:0 0 0 0 rgba(240,220,170,0)}}
 #xjhot{position:absolute;left:0;bottom:9%;width:52%;height:34%;cursor:pointer;z-index:5}
 #bar{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 46px);display:flex;justify-content:center;gap:44px;z-index:6}
@@ -29,11 +30,11 @@ html,body{height:100%}body{margin:0;height:100vh;height:100dvh;background:#10161
 .txtbtn{background:none;border:none;color:#e6dcc2;font-family:inherit;font-size:14px;letter-spacing:.25em;cursor:pointer;padding:4px 0}
 </style></head><body>
 <div id=wrap>
-<img class="scene st" id="st-base" src="assets/base.webp?v=14" alt="">
-<img class="scene st" id="st-window" src="assets/window.webp?v=14" alt="">
-<img class="scene st" id="st-pour" src="assets/pour.webp?v=14" alt="">
-<img class="scene st" id="st-roll" src="assets/roll.webp?v=14" alt="">
-<img class="scene st" id="st-window-roll" src="assets/window-roll.webp?v=14" alt="">
+<img class="scene st" id="st-base" src="assets/base.webp?v=15" alt="">
+<img class="scene st" id="st-window" src="assets/window.webp?v=15" alt="">
+<img class="scene st" id="st-pour" src="assets/pour.webp?v=15" alt="">
+<img class="scene st" id="st-roll" src="assets/roll.webp?v=15" alt="">
+<img class="scene st" id="st-window-roll" src="assets/window-roll.webp?v=15" alt="">
 <div class=veil></div>
 <div id=title>听风茶席<small>琼 子 阁</small></div>
 <div id=stage><span class=bubble id=bubble></span></div>
@@ -80,13 +81,14 @@ function holdState(name,ms){clearInterval(autoTimer);setState(name);
 let isBig=false;
 document.getElementById('hotXj').onclick=()=>{pauseStage();clearInterval(autoTimer);clearInterval(rollTimer);
  const home=xjPos,rollFrame=home==='window'?'window-roll':'roll';
- let n=0;const frames=[rollFrame,home];
+ showBubble(home==='window'?'阁主：「变这么大，还蹭窗框。」':'阁主：「它就这样。逗两下，就翻给你看。」',5200);
+ setState(rollFrame);
+ let n=1;const frames=[rollFrame,home];
  rollTimer=setInterval(()=>{setState(frames[n%2]);n++;
-  if(n>=4){clearInterval(rollTimer);holdState(home,5000);
-   setTimeout(()=>showBubble(home==='window'?'阁主：「变这么大，还蹭窗框。」':'阁主：「它就这样。逗两下，就翻给你看。」',3200),600)}},1600);
+  if(n>=4){clearInterval(rollTimer);holdState(home,5000)}},1600);
  resumeSoon()};
 const chat=document.getElementById('chat'),msgs=document.getElementById('msgs'),inp=document.getElementById('inp');
-const openChat=()=>{pauseStage();chat.style.display='block';document.getElementById('bar').style.display='none';inp.focus()};
+const openChat=()=>{clearInterval(rollTimer);pauseStage();chat.style.display='block';document.getElementById('bar').style.display='none';inp.focus()};
 document.getElementById('chatBtn').onclick=openChat;
 document.getElementById('hotHost').onclick=openChat;
 document.getElementById('closeBtn').onclick=()=>{chat.style.display='none';document.getElementById('bar').style.display='flex';resumeSoon()};
@@ -115,6 +117,6 @@ const toggleSound=function(){
  soundOn=!soundOn;if(soundOn)audio.resume();else audio.suspend();
  document.getElementById('soundBtn').textContent=soundOn?'风起':'听风'};
 document.getElementById('soundBtn').onclick=toggleSound;
-document.getElementById('hotWin').onclick=()=>{toggleSound();pauseStage();holdState('window',9000);showBubble(soundOn?'阁主：「听。风过远山。」':'阁主：「风停了。茶还温着。」',3000);resumeSoon()};
-document.getElementById('hotTea').onclick=()=>{pauseStage();holdState('pour',7000);setTimeout(()=>showBubble('阁主：「低斟，七分满。……你的，推过去了。」',3600),700);resumeSoon()};
+document.getElementById('hotWin').onclick=()=>{clearInterval(rollTimer);toggleSound();pauseStage();holdState('window',9000);showBubble(soundOn?'阁主：「听。风过远山。」':'阁主：「风停了。茶还温着。」',3000);resumeSoon()};
+document.getElementById('hotTea').onclick=()=>{clearInterval(rollTimer);pauseStage();holdState('pour',7000);setTimeout(()=>showBubble('阁主：「低斟，七分满。……你的，推过去了。」',3600),700);resumeSoon()};
 </script></body></html>
