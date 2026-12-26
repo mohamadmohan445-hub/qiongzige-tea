@@ -21,20 +21,21 @@ html,body{height:100%}body{margin:0;height:100vh;height:100dvh;background:#10161
 #bar{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 46px);display:flex;justify-content:center;gap:44px;z-index:6}
 .barbtn{background:none;border:none;border-bottom:1px solid rgba(216,204,172,.45);padding:6px 2px 8px;color:#efe8d6;font-family:inherit;font-size:15px;letter-spacing:.32em;text-indent:.32em;cursor:pointer;text-shadow:0 1px 10px rgba(0,0,0,.7)}
 .barbtn:active{opacity:.6}
-#chat{position:absolute;left:5%;right:5%;bottom:calc(env(safe-area-inset-bottom) + 38px);z-index:8;display:none;padding:18px 18px 14px;background:rgba(14,21,25,.58);border:1px solid rgba(216,204,172,.30);border-radius:18px;backdrop-filter:blur(16px)}
+#chat{z-index:20;position:absolute;left:5%;right:5%;bottom:calc(env(safe-area-inset-bottom) + 38px);display:none;padding:18px 18px 14px;background:rgba(14,21,25,.58);border:1px solid rgba(216,204,172,.30);border-radius:18px;backdrop-filter:blur(16px)}
 #msgs{max-height:34vh;overflow:auto;font-size:14.5px;line-height:1.85;letter-spacing:.03em}
 #msgs div{margin:8px 0} #msgs .me{text-align:right;color:#cfd8d2}
 #row{display:flex;gap:14px;align-items:center;margin-top:12px;border-top:1px solid rgba(216,204,172,.22);padding-top:12px}
 #inp{flex:1;background:none;border:none;outline:none;color:#f0ead9;font-family:inherit;font-size:15px;letter-spacing:.05em}
 #inp::placeholder{color:rgba(224,216,196,.45)}
 .txtbtn{background:none;border:none;color:#e6dcc2;font-family:inherit;font-size:14px;letter-spacing:.25em;cursor:pointer;padding:4px 0}
+body.chat-open .hot,body.chat-open #stage{display:none!important}
 </style></head><body>
 <div id=wrap>
-<img class="scene st" id="st-base" src="assets/base.webp?v=17" alt="">
-<img class="scene st" id="st-window" src="assets/window.webp?v=17" alt="">
-<img class="scene st" id="st-pour" src="assets/pour.webp?v=17" alt="">
-<img class="scene st" id="st-roll" src="assets/roll.webp?v=17" alt="">
-<img class="scene st" id="st-window-roll" src="assets/window-roll.webp?v=17" alt="">
+<img class="scene st" id="st-base" src="assets/base.webp?v=18" alt="">
+<img class="scene st" id="st-window" src="assets/window.webp?v=18" alt="">
+<img class="scene st" id="st-pour" src="assets/pour.webp?v=18" alt="">
+<img class="scene st" id="st-roll" src="assets/roll.webp?v=18" alt="">
+<img class="scene st" id="st-window-roll" src="assets/window-roll.webp?v=18" alt="">
 <div class=veil></div>
 <div id=title>听风茶席<small>琼 子 阁</small></div>
 <div id=stage><span class=bubble id=bubble></span></div>
@@ -89,10 +90,10 @@ document.getElementById('hotXj').onclick=()=>{pauseStage();clearInterval(autoTim
   if(n>=4){clearInterval(rollTimer);holdState(home,5000)}},1600);
  resumeSoon()};
 const chat=document.getElementById('chat'),msgs=document.getElementById('msgs'),inp=document.getElementById('inp');
-const openChat=()=>{clearInterval(rollTimer);pauseStage();chat.style.display='block';document.getElementById('bar').style.display='none';inp.focus()};
+const openChat=()=>{clearInterval(rollTimer);pauseStage();chat.style.display='block';document.body.classList.add('chat-open');document.getElementById('bar').style.display='none';inp.focus()};
 document.getElementById('chatBtn').onclick=openChat;
 document.getElementById('hotHost').onclick=openChat;
-document.getElementById('closeBtn').onclick=()=>{chat.style.display='none';document.getElementById('bar').style.display='flex';resumeSoon()};
+document.getElementById('closeBtn').onclick=()=>{chat.style.display='none';document.body.classList.remove('chat-open');document.getElementById('bar').style.display='flex';resumeSoon()};
 async function send(){const v=inp.value.trim();if(!v)return;inp.value='';
  msgs.innerHTML+='<div class=me>'+v.replace(/</g,'&lt;')+'</div>';
  const wait=document.createElement('div');wait.textContent='阁主正在斟茶……';msgs.appendChild(wait);msgs.scrollTop=msgs.scrollHeight;
