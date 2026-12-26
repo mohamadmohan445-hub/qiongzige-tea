@@ -29,11 +29,11 @@ html,body{height:100%}body{margin:0;height:100vh;height:100dvh;background:#10161
 .txtbtn{background:none;border:none;color:#e6dcc2;font-family:inherit;font-size:14px;letter-spacing:.25em;cursor:pointer;padding:4px 0}
 </style></head><body>
 <div id=wrap>
-<img class="scene st" id="st-base" src="assets/base.webp?v=13" alt="">
-<img class="scene st" id="st-window" src="assets/window.webp?v=13" alt="">
-<img class="scene st" id="st-pour" src="assets/pour.webp?v=13" alt="">
-<img class="scene st" id="st-roll" src="assets/roll.webp?v=13" alt="">
-<img class="scene st" id="st-window-roll" src="assets/window-roll.webp?v=13" alt="">
+<img class="scene st" id="st-base" src="assets/base.webp?v=14" alt="">
+<img class="scene st" id="st-window" src="assets/window.webp?v=14" alt="">
+<img class="scene st" id="st-pour" src="assets/pour.webp?v=14" alt="">
+<img class="scene st" id="st-roll" src="assets/roll.webp?v=14" alt="">
+<img class="scene st" id="st-window-roll" src="assets/window-roll.webp?v=14" alt="">
 <div class=veil></div>
 <div id=title>听风茶席<small>琼 子 阁</small></div>
 <div id=stage><span class=bubble id=bubble></span></div>
@@ -54,7 +54,7 @@ html,body{height:100%}body{margin:0;height:100vh;height:100dvh;background:#10161
 const wrap=document.getElementById('wrap'),bubble=document.getElementById('bubble');
 const scenesByState={
  base:[[['阁主','来了。坐。茶刚温好。']],[['阁主','小九，别滚了。茶要洒了。'],['小九','（在桌面翻了个身，尾巴扫过桌面）']],[['阁主','茶凉了再续。人走了，就不留了。']]],
- window:[[['阁主','风起的时候，什么都不用想。']],[['阁主','小九也看远山。它比我还安静。'],['小九','（头靠窗边，耳朵动了动）']],[['阁主','听风茶席，不听闲话。……你除外。']]]};
+ window:[[['阁主','风起的时候，什么都不用想。']],[['阁主','小九也看远山。它比我还安静。'],['小九','（大头靠着窗边，耳朵动了动）']],[['阁主','听风茶席，不听闲话。……你除外。']]]};
 let sceneIdx=0
 let stageTimer=null,paused=false;
 function showBubble(t,ms){bubble.textContent=t;bubble.classList.add('on');clearTimeout(showBubble.t);showBubble.t=setTimeout(()=>bubble.classList.remove('on'),ms||5200)}
@@ -69,7 +69,7 @@ const stateIds=['base','window','pour','roll','window-roll'];let xjPos='base';
 let curState='base',autoTimer=null,rollTimer=null;
 function setState(name){curState=name;if(name==='base'||name==='roll')xjPos='base';if(name==='window'||name==='window-roll')xjPos='window';stateIds.forEach(id=>document.getElementById('st-'+id).classList.toggle('on',id===name));
  const xj=document.getElementById('hotXj');
- if(xjPos==='window'){xj.style.left='76%';xj.style.top='64%'}else{xj.style.left='74%';xj.style.top='75%'}}
+ if(xjPos==='window'){xj.style.left='78%';xj.style.top='46%'}else{xj.style.left='74%';xj.style.top='75%'}}
 setState('base');
 const autoStates=['base','window'];let autoIdx=0;
 function autoRotate(){if(paused||document.getElementById('chat').style.display==='block')return;
@@ -82,8 +82,8 @@ document.getElementById('hotXj').onclick=()=>{pauseStage();clearInterval(autoTim
  const home=xjPos,rollFrame=home==='window'?'window-roll':'roll';
  let n=0;const frames=[rollFrame,home];
  rollTimer=setInterval(()=>{setState(frames[n%2]);n++;
-  if(n>=6){clearInterval(rollTimer);holdState(home,5000);
-   setTimeout(()=>showBubble(home==='window'?'阁主：「窗台也滚。掉下去我可不捞。」':'阁主：「它就这样。逗两下，就翻给你看。」',3200),600)}},960);
+  if(n>=4){clearInterval(rollTimer);holdState(home,5000);
+   setTimeout(()=>showBubble(home==='window'?'阁主：「变这么大，还蹭窗框。」':'阁主：「它就这样。逗两下，就翻给你看。」',3200),600)}},1600);
  resumeSoon()};
 const chat=document.getElementById('chat'),msgs=document.getElementById('msgs'),inp=document.getElementById('inp');
 const openChat=()=>{pauseStage();chat.style.display='block';document.getElementById('bar').style.display='none';inp.focus()};
